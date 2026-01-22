@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Price Prediction System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>House Price Prediction</h1>
+            <p>Enter property details to estimate value</p>
+        </header>
+
+        <div class="main-content">
+            <form action="/predict" method="post" class="prediction-form">
+                <div class="form-group">
+                    <label for="OverallQual">Overall Quality (1-10)</label>
+                    <input type="number" id="OverallQual" name="OverallQual" min="1" max="10" required 
+                           value="{{ features.OverallQual if features else '' }}" placeholder="e.g. 7">
+                </div>
+
+                <div class="form-group">
+                    <label for="GrLivArea">Living Area (sq ft)</label>
+                    <input type="number" id="GrLivArea" name="GrLivArea" min="1" required 
+                           value="{{ features.GrLivArea if features else '' }}" placeholder="e.g. 1500">
+                </div>
+
+                <div class="form-group">
+                    <label for="TotalBsmtSF">Basement Area (sq ft)</label>
+                    <input type="number" id="TotalBsmtSF" name="TotalBsmtSF" min="0" required 
+                           value="{{ features.TotalBsmtSF if features else '' }}" placeholder="e.g. 800">
+                </div>
+
+                <div class="form-group">
+                    <label for="GarageCars">Garage Cars</label>
+                    <input type="number" id="GarageCars" name="GarageCars" min="0" max="5" required 
+                           value="{{ features.GarageCars if features else '' }}" placeholder="e.g. 2">
+                </div>
+
+                <div class="form-group">
+                    <label for="FullBath">Full Bathrooms</label>
+                    <input type="number" id="FullBath" name="FullBath" min="0" max="5" required 
+                           value="{{ features.FullBath if features else '' }}" placeholder="e.g. 2">
+                </div>
+
+                <div class="form-group">
+                    <label for="YearBuilt">Year Built</label>
+                    <input type="number" id="YearBuilt" name="YearBuilt" min="1800" max="2030" required 
+                           value="{{ features.YearBuilt if features else '' }}" placeholder="e.g. 2005">
+                </div>
+
+                <button type="submit" class="predict-btn">Predict Price</button>
+            </form>
+
+            <div class="result-section">
+                {% if prediction_text %}
+                    <div class="prediction-card">
+                        {{ prediction_text }}
+                    </div>
+                {% endif %}
+                
+                {% if error_text %}
+                    <div class="error-card">
+                        {{ error_text }}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <footer>
+            <p>House Price Prediction System &copy; 2026</p>
+        </footer>
+    </div>
+</body>
+</html>
